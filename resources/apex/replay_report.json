@@ -1,0 +1,1737 @@
+{
+  "Apex players \u00b7 YOLOv8 Nano": {
+    "two-player fight": {
+      "visible_marks": 14,
+      "marked_players": 2,
+      "detected": 4,
+      "tracker_input_marks": 5,
+      "tracked": 3,
+      "prop_marks": 7,
+      "false_tracks_on_props": 0,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 7,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {
+        "right": {
+          "2": 3
+        }
+      },
+      "processing_ms_median_p95": [
+        22.9,
+        36.8
+      ],
+      "frame_marks": {
+        "79808": {
+          "left": {
+            "input_confidence": null,
+            "track_id": null
+          },
+          "right": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "79872": {
+          "left": {
+            "input_confidence": null,
+            "track_id": null
+          },
+          "right": {
+            "input_confidence": 0.9302,
+            "track_id": 2
+          }
+        },
+        "79943": {
+          "left": {
+            "input_confidence": 0.7798,
+            "track_id": null
+          },
+          "right": {
+            "input_confidence": 0.1614,
+            "track_id": 2
+          }
+        },
+        "80016": {
+          "left": {
+            "input_confidence": null,
+            "track_id": null
+          },
+          "right": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "80086": {
+          "left": {
+            "input_confidence": null,
+            "track_id": null
+          },
+          "right": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "80160": {
+          "left": {
+            "input_confidence": null,
+            "track_id": null
+          },
+          "right": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "80248": {
+          "left": {
+            "input_confidence": 0.5439,
+            "track_id": null
+          },
+          "right": {
+            "input_confidence": 0.8931,
+            "track_id": 2
+          }
+        }
+      }
+    },
+    "palm tree": {
+      "visible_marks": 0,
+      "marked_players": 0,
+      "detected": 0,
+      "tracker_input_marks": 0,
+      "tracked": 0,
+      "prop_marks": 6,
+      "false_tracks_on_props": 5,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {},
+      "processing_ms_median_p95": [
+        36.5,
+        49.1
+      ],
+      "frame_marks": {}
+    },
+    "scoped fight": {
+      "visible_marks": 9,
+      "marked_players": 1,
+      "detected": 3,
+      "tracker_input_marks": 3,
+      "tracked": 2,
+      "prop_marks": 0,
+      "false_tracks_on_props": 0,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {
+        "player": {
+          "4": 2
+        }
+      },
+      "processing_ms_median_p95": [
+        35.2,
+        48.8
+      ],
+      "frame_marks": {
+        "6044": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "6147": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "6244": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "6335": {
+          "player": {
+            "input_confidence": 0.5176,
+            "track_id": null
+          }
+        },
+        "6439": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "6540": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "6638": {
+          "player": {
+            "input_confidence": 0.8389,
+            "track_id": null
+          }
+        },
+        "6743": {
+          "player": {
+            "input_confidence": 0.9653,
+            "track_id": 4
+          }
+        },
+        "6838": {
+          "player": {
+            "input_confidence": null,
+            "track_id": 4
+          }
+        }
+      }
+    },
+    "holdout near player": {
+      "visible_marks": 7,
+      "marked_players": 1,
+      "detected": 1,
+      "tracker_input_marks": 1,
+      "tracked": 0,
+      "prop_marks": 0,
+      "false_tracks_on_props": 0,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {},
+      "processing_ms_median_p95": [
+        33.3,
+        40.9
+      ],
+      "frame_marks": {
+        "367637": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "367786": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "367876": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "367957": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "368033": {
+          "player": {
+            "input_confidence": 0.564,
+            "track_id": null
+          }
+        },
+        "368112": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "368186": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        }
+      }
+    },
+    "holdout scoped player": {
+      "visible_marks": 8,
+      "marked_players": 1,
+      "detected": 1,
+      "tracker_input_marks": 4,
+      "tracked": 2,
+      "prop_marks": 0,
+      "false_tracks_on_props": 0,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {
+        "player": {
+          "2": 2
+        }
+      },
+      "processing_ms_median_p95": [
+        32.5,
+        44.8
+      ],
+      "frame_marks": {
+        "180689": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "180753": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "180890": {
+          "player": {
+            "input_confidence": 0.1116,
+            "track_id": null
+          }
+        },
+        "180953": {
+          "player": {
+            "input_confidence": 0.7446,
+            "track_id": 2
+          }
+        },
+        "181072": {
+          "player": {
+            "input_confidence": 0.1646,
+            "track_id": 2
+          }
+        },
+        "181135": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "181214": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "181282": {
+          "player": {
+            "input_confidence": 0.2344,
+            "track_id": null
+          }
+        }
+      }
+    },
+    "holdout ground fight": {
+      "visible_marks": 10,
+      "marked_players": 1,
+      "detected": 8,
+      "tracker_input_marks": 8,
+      "tracked": 8,
+      "prop_marks": 0,
+      "false_tracks_on_props": 0,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {
+        "player": {
+          "2": 8
+        }
+      },
+      "processing_ms_median_p95": [
+        34.5,
+        39.2
+      ],
+      "frame_marks": {
+        "588607": {
+          "player": {
+            "input_confidence": 0.6792,
+            "track_id": 2
+          }
+        },
+        "588681": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "588737": {
+          "player": {
+            "input_confidence": 0.2502,
+            "track_id": 2
+          }
+        },
+        "588861": {
+          "player": {
+            "input_confidence": 0.8848,
+            "track_id": 2
+          }
+        },
+        "588938": {
+          "player": {
+            "input_confidence": 0.7827,
+            "track_id": 2
+          }
+        },
+        "589001": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "589125": {
+          "player": {
+            "input_confidence": 0.3577,
+            "track_id": 2
+          }
+        },
+        "589188": {
+          "player": {
+            "input_confidence": 0.3123,
+            "track_id": 2
+          }
+        },
+        "589299": {
+          "player": {
+            "input_confidence": 0.8774,
+            "track_id": 2
+          }
+        },
+        "589368": {
+          "player": {
+            "input_confidence": 0.6113,
+            "track_id": 2
+          }
+        }
+      }
+    },
+    "holdout respawn beacon": {
+      "visible_marks": 0,
+      "marked_players": 0,
+      "detected": 0,
+      "tracker_input_marks": 0,
+      "tracked": 0,
+      "prop_marks": 12,
+      "false_tracks_on_props": 1,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {},
+      "processing_ms_median_p95": [
+        34.5,
+        44.8
+      ],
+      "frame_marks": {}
+    },
+    "holdout rooftop fight": {
+      "visible_marks": 10,
+      "marked_players": 1,
+      "detected": 8,
+      "tracker_input_marks": 8,
+      "tracked": 8,
+      "prop_marks": 2,
+      "false_tracks_on_props": 0,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {
+        "player": {
+          "2": 8
+        }
+      },
+      "processing_ms_median_p95": [
+        36.5,
+        44.8
+      ],
+      "frame_marks": {
+        "77980": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "78140": {
+          "player": {
+            "input_confidence": 0.8188,
+            "track_id": 2
+          }
+        },
+        "78251": {
+          "player": {
+            "input_confidence": 0.9399,
+            "track_id": 2
+          }
+        },
+        "78562": {
+          "player": {
+            "input_confidence": 0.9282,
+            "track_id": 2
+          }
+        },
+        "78722": {
+          "player": {
+            "input_confidence": 0.9502,
+            "track_id": 2
+          }
+        },
+        "78884": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "79009": {
+          "player": {
+            "input_confidence": 0.9092,
+            "track_id": 2
+          }
+        },
+        "79342": {
+          "player": {
+            "input_confidence": 0.9473,
+            "track_id": 2
+          }
+        },
+        "79451": {
+          "player": {
+            "input_confidence": 0.9351,
+            "track_id": 2
+          }
+        },
+        "79607": {
+          "player": {
+            "input_confidence": 0.9702,
+            "track_id": 2
+          }
+        }
+      }
+    },
+    "spectator HUD": {
+      "visible_marks": 0,
+      "marked_players": 0,
+      "detected": 0,
+      "tracker_input_marks": 0,
+      "tracked": 0,
+      "prop_marks": 0,
+      "false_tracks_on_props": 0,
+      "empty_frames": 18,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {},
+      "processing_ms_median_p95": [
+        0.5,
+        1.0
+      ],
+      "frame_marks": {}
+    },
+    "results screen": {
+      "visible_marks": 0,
+      "marked_players": 0,
+      "detected": 0,
+      "tracker_input_marks": 0,
+      "tracked": 0,
+      "prop_marks": 0,
+      "false_tracks_on_props": 0,
+      "empty_frames": 10,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {},
+      "processing_ms_median_p95": [
+        0.7,
+        1.1
+      ],
+      "frame_marks": {}
+    }
+  },
+  "Apex players \u00b7 YOLOv8 Nano (mirrored pair)": {
+    "two-player fight": {
+      "visible_marks": 14,
+      "marked_players": 2,
+      "detected": 3,
+      "tracker_input_marks": 5,
+      "tracked": 3,
+      "prop_marks": 7,
+      "false_tracks_on_props": 2,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 7,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {
+        "left": {
+          "1": 3
+        }
+      },
+      "processing_ms_median_p95": [
+        64.3,
+        71.5
+      ],
+      "frame_marks": {
+        "79808": {
+          "left": {
+            "input_confidence": null,
+            "track_id": null
+          },
+          "right": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "79872": {
+          "left": {
+            "input_confidence": 0.1768,
+            "track_id": 1
+          },
+          "right": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "79943": {
+          "left": {
+            "input_confidence": 0.541,
+            "track_id": 1
+          },
+          "right": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "80016": {
+          "left": {
+            "input_confidence": null,
+            "track_id": null
+          },
+          "right": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "80086": {
+          "left": {
+            "input_confidence": 0.5173,
+            "track_id": null
+          },
+          "right": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "80160": {
+          "left": {
+            "input_confidence": null,
+            "track_id": null
+          },
+          "right": {
+            "input_confidence": 0.1688,
+            "track_id": null
+          }
+        },
+        "80248": {
+          "left": {
+            "input_confidence": 0.5491,
+            "track_id": 1
+          },
+          "right": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        }
+      }
+    },
+    "palm tree": {
+      "visible_marks": 0,
+      "marked_players": 0,
+      "detected": 0,
+      "tracker_input_marks": 0,
+      "tracked": 0,
+      "prop_marks": 6,
+      "false_tracks_on_props": 5,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {},
+      "processing_ms_median_p95": [
+        60.6,
+        64.7
+      ],
+      "frame_marks": {}
+    },
+    "scoped fight": {
+      "visible_marks": 9,
+      "marked_players": 1,
+      "detected": 4,
+      "tracker_input_marks": 4,
+      "tracked": 3,
+      "prop_marks": 0,
+      "false_tracks_on_props": 0,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {
+        "player": {
+          "1": 3
+        }
+      },
+      "processing_ms_median_p95": [
+        57.1,
+        71.2
+      ],
+      "frame_marks": {
+        "6044": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "6147": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "6244": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "6335": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "6439": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "6540": {
+          "player": {
+            "input_confidence": 0.266,
+            "track_id": null
+          }
+        },
+        "6638": {
+          "player": {
+            "input_confidence": 0.5148,
+            "track_id": 1
+          }
+        },
+        "6743": {
+          "player": {
+            "input_confidence": 0.3974,
+            "track_id": 1
+          }
+        },
+        "6838": {
+          "player": {
+            "input_confidence": 0.5173,
+            "track_id": 1
+          }
+        }
+      }
+    },
+    "holdout near player": {
+      "visible_marks": 7,
+      "marked_players": 1,
+      "detected": 3,
+      "tracker_input_marks": 4,
+      "tracked": 5,
+      "prop_marks": 0,
+      "false_tracks_on_props": 0,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {
+        "player": {
+          "2": 5
+        }
+      },
+      "processing_ms_median_p95": [
+        51.3,
+        63.2
+      ],
+      "frame_marks": {
+        "367637": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "367786": {
+          "player": {
+            "input_confidence": 0.9243,
+            "track_id": 2
+          }
+        },
+        "367876": {
+          "player": {
+            "input_confidence": 0.9116,
+            "track_id": 2
+          }
+        },
+        "367957": {
+          "player": {
+            "input_confidence": 0.2114,
+            "track_id": 2
+          }
+        },
+        "368033": {
+          "player": {
+            "input_confidence": 0.4158,
+            "track_id": 2
+          }
+        },
+        "368112": {
+          "player": {
+            "input_confidence": null,
+            "track_id": 2
+          }
+        },
+        "368186": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        }
+      }
+    },
+    "holdout scoped player": {
+      "visible_marks": 8,
+      "marked_players": 1,
+      "detected": 3,
+      "tracker_input_marks": 3,
+      "tracked": 1,
+      "prop_marks": 0,
+      "false_tracks_on_props": 0,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {
+        "player": {
+          "1": 1
+        }
+      },
+      "processing_ms_median_p95": [
+        56.2,
+        60.8
+      ],
+      "frame_marks": {
+        "180689": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "180753": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "180890": {
+          "player": {
+            "input_confidence": 0.1839,
+            "track_id": null
+          }
+        },
+        "180953": {
+          "player": {
+            "input_confidence": 0.4732,
+            "track_id": null
+          }
+        },
+        "181072": {
+          "player": {
+            "input_confidence": 0.813,
+            "track_id": 1
+          }
+        },
+        "181135": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "181214": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "181282": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        }
+      }
+    },
+    "holdout ground fight": {
+      "visible_marks": 10,
+      "marked_players": 1,
+      "detected": 9,
+      "tracker_input_marks": 9,
+      "tracked": 9,
+      "prop_marks": 0,
+      "false_tracks_on_props": 0,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {
+        "player": {
+          "2": 9
+        }
+      },
+      "processing_ms_median_p95": [
+        60.5,
+        71.1
+      ],
+      "frame_marks": {
+        "588607": {
+          "player": {
+            "input_confidence": 0.9678,
+            "track_id": 2
+          }
+        },
+        "588681": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "588737": {
+          "player": {
+            "input_confidence": 0.9243,
+            "track_id": 2
+          }
+        },
+        "588861": {
+          "player": {
+            "input_confidence": 0.937,
+            "track_id": 2
+          }
+        },
+        "588938": {
+          "player": {
+            "input_confidence": 0.9482,
+            "track_id": 2
+          }
+        },
+        "589001": {
+          "player": {
+            "input_confidence": 0.4821,
+            "track_id": 2
+          }
+        },
+        "589125": {
+          "player": {
+            "input_confidence": 0.9238,
+            "track_id": 2
+          }
+        },
+        "589188": {
+          "player": {
+            "input_confidence": 0.832,
+            "track_id": 2
+          }
+        },
+        "589299": {
+          "player": {
+            "input_confidence": 0.9751,
+            "track_id": 2
+          }
+        },
+        "589368": {
+          "player": {
+            "input_confidence": 0.9736,
+            "track_id": 2
+          }
+        }
+      }
+    },
+    "holdout respawn beacon": {
+      "visible_marks": 0,
+      "marked_players": 0,
+      "detected": 0,
+      "tracker_input_marks": 0,
+      "tracked": 0,
+      "prop_marks": 12,
+      "false_tracks_on_props": 5,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {},
+      "processing_ms_median_p95": [
+        53.7,
+        63.6
+      ],
+      "frame_marks": {}
+    },
+    "holdout rooftop fight": {
+      "visible_marks": 10,
+      "marked_players": 1,
+      "detected": 8,
+      "tracker_input_marks": 9,
+      "tracked": 8,
+      "prop_marks": 2,
+      "false_tracks_on_props": 0,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {
+        "player": {
+          "1": 8
+        }
+      },
+      "processing_ms_median_p95": [
+        63.1,
+        83.8
+      ],
+      "frame_marks": {
+        "77980": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "78140": {
+          "player": {
+            "input_confidence": 0.1045,
+            "track_id": null
+          }
+        },
+        "78251": {
+          "player": {
+            "input_confidence": 0.9448,
+            "track_id": 1
+          }
+        },
+        "78562": {
+          "player": {
+            "input_confidence": 0.9468,
+            "track_id": 1
+          }
+        },
+        "78722": {
+          "player": {
+            "input_confidence": 0.958,
+            "track_id": 1
+          }
+        },
+        "78884": {
+          "player": {
+            "input_confidence": 0.856,
+            "track_id": 1
+          }
+        },
+        "79009": {
+          "player": {
+            "input_confidence": 0.9331,
+            "track_id": 1
+          }
+        },
+        "79342": {
+          "player": {
+            "input_confidence": 0.939,
+            "track_id": 1
+          }
+        },
+        "79451": {
+          "player": {
+            "input_confidence": 0.9468,
+            "track_id": 1
+          }
+        },
+        "79607": {
+          "player": {
+            "input_confidence": 0.9409,
+            "track_id": 1
+          }
+        }
+      }
+    },
+    "spectator HUD": {
+      "visible_marks": 0,
+      "marked_players": 0,
+      "detected": 0,
+      "tracker_input_marks": 0,
+      "tracked": 0,
+      "prop_marks": 0,
+      "false_tracks_on_props": 0,
+      "empty_frames": 18,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {},
+      "processing_ms_median_p95": [
+        0.5,
+        0.9
+      ],
+      "frame_marks": {}
+    },
+    "results screen": {
+      "visible_marks": 0,
+      "marked_players": 0,
+      "detected": 0,
+      "tracker_input_marks": 0,
+      "tracked": 0,
+      "prop_marks": 0,
+      "false_tracks_on_props": 0,
+      "empty_frames": 10,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "track_ids": {},
+      "processing_ms_median_p95": [
+        0.6,
+        0.8
+      ],
+      "frame_marks": {}
+    }
+  },
+  "Apex players \u00b7 Replay tuned": {
+    "two-player fight": {
+      "visible_marks": 14,
+      "marked_players": 2,
+      "detected": 12,
+      "tracker_input_marks": 14,
+      "tracked": 13,
+      "prop_marks": 7,
+      "false_tracks_on_props": 0,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 7,
+      "all_players_tracked": 6,
+      "detail_passes": 14,
+      "longest_gap_in_marked_observations": 1,
+      "matched_center_error_px_median_p95": [
+        8.7,
+        18.3
+      ],
+      "track_ids": {
+        "right": {
+          "1": 7
+        },
+        "left": {
+          "2": 6
+        }
+      },
+      "processing_ms_median_p95": [
+        14.8,
+        35.8
+      ],
+      "frame_marks": {
+        "79808": {
+          "left": {
+            "input_confidence": 0.3721,
+            "track_id": null
+          },
+          "right": {
+            "input_confidence": 0.5547,
+            "track_id": 1
+          }
+        },
+        "79872": {
+          "left": {
+            "input_confidence": 0.149,
+            "track_id": 2
+          },
+          "right": {
+            "input_confidence": 0.5254,
+            "track_id": 1
+          }
+        },
+        "79943": {
+          "left": {
+            "input_confidence": 0.5601,
+            "track_id": 2
+          },
+          "right": {
+            "input_confidence": 0.314,
+            "track_id": 1
+          }
+        },
+        "80016": {
+          "left": {
+            "input_confidence": 0.3191,
+            "track_id": 2
+          },
+          "right": {
+            "input_confidence": 0.3057,
+            "track_id": 1
+          }
+        },
+        "80086": {
+          "left": {
+            "input_confidence": 0.3523,
+            "track_id": 2
+          },
+          "right": {
+            "input_confidence": 0.1409,
+            "track_id": 1
+          }
+        },
+        "80160": {
+          "left": {
+            "input_confidence": 0.2925,
+            "track_id": 2
+          },
+          "right": {
+            "input_confidence": 0.1727,
+            "track_id": 1
+          }
+        },
+        "80248": {
+          "left": {
+            "input_confidence": 0.1447,
+            "track_id": 2
+          },
+          "right": {
+            "input_confidence": 0.4148,
+            "track_id": 1
+          }
+        }
+      }
+    },
+    "palm tree": {
+      "visible_marks": 0,
+      "marked_players": 0,
+      "detected": 0,
+      "tracker_input_marks": 0,
+      "tracked": 0,
+      "prop_marks": 6,
+      "false_tracks_on_props": 0,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 11,
+      "longest_gap_in_marked_observations": 0,
+      "matched_center_error_px_median_p95": null,
+      "track_ids": {},
+      "processing_ms_median_p95": [
+        10.4,
+        16.2
+      ],
+      "frame_marks": {}
+    },
+    "scoped fight": {
+      "visible_marks": 9,
+      "marked_players": 1,
+      "detected": 4,
+      "tracker_input_marks": 6,
+      "tracked": 1,
+      "prop_marks": 0,
+      "false_tracks_on_props": 0,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 14,
+      "longest_gap_in_marked_observations": 8,
+      "matched_center_error_px_median_p95": [
+        26.6,
+        26.6
+      ],
+      "track_ids": {
+        "player": {
+          "1": 1
+        }
+      },
+      "processing_ms_median_p95": [
+        17.6,
+        27.6
+      ],
+      "frame_marks": {
+        "6044": {
+          "player": {
+            "input_confidence": 0.6245,
+            "track_id": 1
+          }
+        },
+        "6147": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "6244": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "6335": {
+          "player": {
+            "input_confidence": 0.4321,
+            "track_id": null
+          }
+        },
+        "6439": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "6540": {
+          "player": {
+            "input_confidence": 0.1486,
+            "track_id": null
+          }
+        },
+        "6638": {
+          "player": {
+            "input_confidence": 0.4863,
+            "track_id": null
+          }
+        },
+        "6743": {
+          "player": {
+            "input_confidence": 0.7593,
+            "track_id": null
+          }
+        },
+        "6838": {
+          "player": {
+            "input_confidence": 0.1968,
+            "track_id": null
+          }
+        }
+      }
+    },
+    "holdout near player": {
+      "visible_marks": 7,
+      "marked_players": 1,
+      "detected": 7,
+      "tracker_input_marks": 7,
+      "tracked": 7,
+      "prop_marks": 0,
+      "false_tracks_on_props": 0,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 10,
+      "longest_gap_in_marked_observations": 0,
+      "matched_center_error_px_median_p95": [
+        84.4,
+        147.7
+      ],
+      "track_ids": {
+        "player": {
+          "1": 7
+        }
+      },
+      "processing_ms_median_p95": [
+        7.2,
+        24.9
+      ],
+      "frame_marks": {
+        "367637": {
+          "player": {
+            "input_confidence": 0.6738,
+            "track_id": 1
+          }
+        },
+        "367786": {
+          "player": {
+            "input_confidence": 0.7939,
+            "track_id": 1
+          }
+        },
+        "367876": {
+          "player": {
+            "input_confidence": 0.272,
+            "track_id": 1
+          }
+        },
+        "367957": {
+          "player": {
+            "input_confidence": 0.3328,
+            "track_id": 1
+          }
+        },
+        "368033": {
+          "player": {
+            "input_confidence": 0.4082,
+            "track_id": 1
+          }
+        },
+        "368112": {
+          "player": {
+            "input_confidence": 0.3049,
+            "track_id": 1
+          }
+        },
+        "368186": {
+          "player": {
+            "input_confidence": 0.3503,
+            "track_id": 1
+          }
+        }
+      }
+    },
+    "holdout scoped player": {
+      "visible_marks": 8,
+      "marked_players": 1,
+      "detected": 6,
+      "tracker_input_marks": 8,
+      "tracked": 8,
+      "prop_marks": 0,
+      "false_tracks_on_props": 0,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 10,
+      "longest_gap_in_marked_observations": 0,
+      "matched_center_error_px_median_p95": [
+        28.6,
+        64.0
+      ],
+      "track_ids": {
+        "player": {
+          "4": 8
+        }
+      },
+      "processing_ms_median_p95": [
+        7.6,
+        17.1
+      ],
+      "frame_marks": {
+        "180689": {
+          "player": {
+            "input_confidence": 0.2466,
+            "track_id": 4
+          }
+        },
+        "180753": {
+          "player": {
+            "input_confidence": 0.3923,
+            "track_id": 4
+          }
+        },
+        "180890": {
+          "player": {
+            "input_confidence": 0.562,
+            "track_id": 4
+          }
+        },
+        "180953": {
+          "player": {
+            "input_confidence": 0.4844,
+            "track_id": 4
+          }
+        },
+        "181072": {
+          "player": {
+            "input_confidence": 0.7744,
+            "track_id": 4
+          }
+        },
+        "181135": {
+          "player": {
+            "input_confidence": 0.4805,
+            "track_id": 4
+          }
+        },
+        "181214": {
+          "player": {
+            "input_confidence": 0.3831,
+            "track_id": 4
+          }
+        },
+        "181282": {
+          "player": {
+            "input_confidence": 0.2338,
+            "track_id": 4
+          }
+        }
+      }
+    },
+    "holdout ground fight": {
+      "visible_marks": 10,
+      "marked_players": 1,
+      "detected": 7,
+      "tracker_input_marks": 9,
+      "tracked": 9,
+      "prop_marks": 0,
+      "false_tracks_on_props": 0,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 10,
+      "longest_gap_in_marked_observations": 1,
+      "matched_center_error_px_median_p95": [
+        47.1,
+        66.0
+      ],
+      "track_ids": {
+        "player": {
+          "1": 9
+        }
+      },
+      "processing_ms_median_p95": [
+        6.7,
+        19.5
+      ],
+      "frame_marks": {
+        "588607": {
+          "player": {
+            "input_confidence": 0.2213,
+            "track_id": 1
+          }
+        },
+        "588681": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "588737": {
+          "player": {
+            "input_confidence": 0.3032,
+            "track_id": 1
+          }
+        },
+        "588861": {
+          "player": {
+            "input_confidence": 0.4167,
+            "track_id": 1
+          }
+        },
+        "588938": {
+          "player": {
+            "input_confidence": 0.2605,
+            "track_id": 1
+          }
+        },
+        "589001": {
+          "player": {
+            "input_confidence": 0.1124,
+            "track_id": 1
+          }
+        },
+        "589125": {
+          "player": {
+            "input_confidence": 0.2869,
+            "track_id": 1
+          }
+        },
+        "589188": {
+          "player": {
+            "input_confidence": 0.1326,
+            "track_id": 1
+          }
+        },
+        "589299": {
+          "player": {
+            "input_confidence": 0.4707,
+            "track_id": 1
+          }
+        },
+        "589368": {
+          "player": {
+            "input_confidence": 0.4688,
+            "track_id": 1
+          }
+        }
+      }
+    },
+    "holdout respawn beacon": {
+      "visible_marks": 0,
+      "marked_players": 0,
+      "detected": 0,
+      "tracker_input_marks": 0,
+      "tracked": 0,
+      "prop_marks": 12,
+      "false_tracks_on_props": 0,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 15,
+      "longest_gap_in_marked_observations": 0,
+      "matched_center_error_px_median_p95": null,
+      "track_ids": {},
+      "processing_ms_median_p95": [
+        10.7,
+        18.2
+      ],
+      "frame_marks": {}
+    },
+    "holdout rooftop fight": {
+      "visible_marks": 10,
+      "marked_players": 1,
+      "detected": 9,
+      "tracker_input_marks": 9,
+      "tracked": 9,
+      "prop_marks": 2,
+      "false_tracks_on_props": 0,
+      "empty_frames": 0,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 21,
+      "longest_gap_in_marked_observations": 1,
+      "matched_center_error_px_median_p95": [
+        10.7,
+        17.2
+      ],
+      "track_ids": {
+        "player": {
+          "1": 9
+        }
+      },
+      "processing_ms_median_p95": [
+        11.2,
+        29.7
+      ],
+      "frame_marks": {
+        "77980": {
+          "player": {
+            "input_confidence": null,
+            "track_id": null
+          }
+        },
+        "78140": {
+          "player": {
+            "input_confidence": 0.5332,
+            "track_id": 1
+          }
+        },
+        "78251": {
+          "player": {
+            "input_confidence": 0.5718,
+            "track_id": 1
+          }
+        },
+        "78562": {
+          "player": {
+            "input_confidence": 0.5679,
+            "track_id": 1
+          }
+        },
+        "78722": {
+          "player": {
+            "input_confidence": 0.5078,
+            "track_id": 1
+          }
+        },
+        "78884": {
+          "player": {
+            "input_confidence": 0.4805,
+            "track_id": 1
+          }
+        },
+        "79009": {
+          "player": {
+            "input_confidence": 0.3923,
+            "track_id": 1
+          }
+        },
+        "79342": {
+          "player": {
+            "input_confidence": 0.3748,
+            "track_id": 1
+          }
+        },
+        "79451": {
+          "player": {
+            "input_confidence": 0.4727,
+            "track_id": 1
+          }
+        },
+        "79607": {
+          "player": {
+            "input_confidence": 0.564,
+            "track_id": 1
+          }
+        }
+      }
+    },
+    "spectator HUD": {
+      "visible_marks": 0,
+      "marked_players": 0,
+      "detected": 0,
+      "tracker_input_marks": 0,
+      "tracked": 0,
+      "prop_marks": 0,
+      "false_tracks_on_props": 0,
+      "empty_frames": 18,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "longest_gap_in_marked_observations": 0,
+      "matched_center_error_px_median_p95": null,
+      "track_ids": {},
+      "processing_ms_median_p95": [
+        0.6,
+        0.8
+      ],
+      "frame_marks": {}
+    },
+    "results screen": {
+      "visible_marks": 0,
+      "marked_players": 0,
+      "detected": 0,
+      "tracker_input_marks": 0,
+      "tracked": 0,
+      "prop_marks": 0,
+      "false_tracks_on_props": 0,
+      "empty_frames": 10,
+      "tracks_on_empty_frames": 0,
+      "multi_player_frames": 0,
+      "all_players_tracked": 0,
+      "detail_passes": 0,
+      "longest_gap_in_marked_observations": 0,
+      "matched_center_error_px_median_p95": null,
+      "track_ids": {},
+      "processing_ms_median_p95": [
+        0.6,
+        0.7
+      ],
+      "frame_marks": {}
+    }
+  }
+}

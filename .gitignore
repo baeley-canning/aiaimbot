@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.log
+# model weights downloaded at runtime
+*.pt
+*.pth
+*.onnx
+*.engine
+# checkpoints and exports shipped with the Apex presets
+!/resources/apex/apex_detect_v8n_v2.1.pt
+!/resources/apex/apex_replay_tuned.pt
+!/resources/apex/apex_replay_tuned_1080p_fp16.onnx
+!/resources/apex/apex_replay_tuned_1080p_detail_fp16.onnx
+# local data (projects live in the data root, by default %USERPROFILE%\VisionLabData)
+/data/
+/runs/

@@ -1,0 +1,8 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "VisionLab (desktop app)", "type": "debugpy", "request": "launch", "module": "visionlab", "justMyCode": true },
+    { "name": "VisionLab environment check", "type": "debugpy", "request": "launch", "module": "visionlab", "args": ["--headless-check"] },
+    { "name": "Local API server", "type": "debugpy", "request": "launch", "module": "visionlab.integrations.api_server", "args": ["--port", "8765"] }
+  ]
+}

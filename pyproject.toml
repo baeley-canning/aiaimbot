@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visionlab"
+version = "0.1.0"
+description = "VisionLab - modular computer vision research, annotation, training and benchmarking workstation"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+license = { text = "Proprietary (personal project) - see LICENSE notes in README for third-party model licenses" }
+authors = [{ name = "VisionLab developer" }]
+dependencies = []  # managed through requirements.txt (PyTorch needs a CUDA-specific index URL)
+
+[project.scripts]
+visionlab = "visionlab.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["visionlab*"]
+
+[tool.setuptools.package-data]
+"visionlab.ui" = ["assets/*.ico", "assets/*.png"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+markers = [
+    "gpu: test requires a CUDA GPU",
+    "slow: test downloads weights or trains a model (deselect with -m 'not slow')",
+    "ui: test needs a Qt display (offscreen is used automatically)",
+]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"

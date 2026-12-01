@@ -1,0 +1,30 @@
+{
+  "unscoped exchange": {
+    "file": "vl-aether-exact-post.mp4",
+    "sha256": "b27b04ea7d09baba5dbd6603c94bee76d37f422189776ff89c97c95dbf141ce2",
+    "start": 11.1,
+    "crop": [680, 290, 1240, 800],
+    "preview": [336, 306],
+    "players": {
+      "11600": {"opponent": [168, 150]}, "11700": {"opponent": [173, 137]},
+      "11800": {"opponent": [205, 155]}, "11900": {"opponent": [181, 163]},
+      "12000": {"opponent": [148, 129]}, "12100": {"opponent": [160, 138]},
+      "12200": {"opponent": [167, 137]}, "12300": {"opponent": [169, 149]},
+      "12400": {"opponent": [174, 161]}, "12500": {"opponent": [176, 158]}
+    }
+  },
+  "scoped exchange": {
+    "file": "vl-aether-exact-post.mp4",
+    "sha256": "b27b04ea7d09baba5dbd6603c94bee76d37f422189776ff89c97c95dbf141ce2",
+    "start": 20.25,
+    "crop": [680, 290, 1240, 800],
+    "preview": [336, 306],
+    "players": {
+      "20700": {"opponent": [166, 157]}, "20850": {"opponent": [183, 160]},
+      "21000": {"opponent": [155, 161]}, "21150": {"opponent": [173, 150]},
+      "21300": {"opponent": [167, 154]}, "21450": {"opponent": [163, 158]},
+      "21600": {"opponent": [155, 155]}, "21750": {"opponent": [165, 159]},
+      "21900": {"opponent": [174, 151]}, "22050": {"opponent": [174, 155]}
+    }
+  }
+}

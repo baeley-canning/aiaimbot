@@ -1,0 +1,61 @@
+# VisionLab performance profiles.
+# These drive the *recommended* settings shown in the Training Centre and the defaults used by the
+# Detection Studio. Every value can still be overridden manually. Edit freely - the file is reloaded
+# on application start. Unknown keys are ignored.
+#
+#   vram_fraction       share of currently-free VRAM the training batch may plan to use
+#   imgsz_scale         multiplier applied to each architecture's native/default resolution
+#   prefer_variant      which model size the recommendation engine suggests first
+#   inference_precision fp16 | fp32  (fp16 only used when the device + backend support it)
+#   amp                 mixed-precision training
+#   workers_fraction    share of CPU threads used for data-loading workers (capped at 8 on Windows)
+#   cache_images        cache decoded training images in RAM (fast, uses system memory)
+#   epochs              suggested epoch count for a fresh run
+
+maximum_accuracy:
+  label: Maximum accuracy
+  description: Larger variant and resolution, FP32 inference, more epochs. Slower but most precise.
+  vram_fraction: 0.85
+  imgsz_scale: 1.25
+  prefer_variant: small
+  inference_precision: fp32
+  amp: true
+  workers_fraction: 0.5
+  cache_images: true
+  epochs: 150
+
+balanced:
+  label: Balanced
+  description: Native resolution, mixed precision, FP16 inference. Recommended default.
+  vram_fraction: 0.75
+  imgsz_scale: 1.0
+  prefer_variant: small
+  inference_precision: fp16
+  amp: true
+  workers_fraction: 0.5
+  cache_images: false
+  epochs: 100
+
+maximum_performance:
+  label: Maximum performance
+  description: Nano variant at reduced resolution with FP16 inference for the highest FPS.
+  vram_fraction: 0.8
+  imgsz_scale: 0.8
+  prefer_variant: nano
+  inference_precision: fp16
+  amp: true
+  workers_fraction: 0.5
+  cache_images: false
+  epochs: 80
+
+low_memory:
+  label: Low memory
+  description: Small batches, nano variant, few workers. For running alongside games or other GPU apps.
+  vram_fraction: 0.4
+  imgsz_scale: 0.75
+  prefer_variant: nano
+  inference_precision: fp16
+  amp: true
+  workers_fraction: 0.15
+  cache_images: false
+  epochs: 80
