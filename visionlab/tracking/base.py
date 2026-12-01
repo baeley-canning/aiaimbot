@@ -12,6 +12,8 @@ import numpy as np
 from visionlab.models.base import Detections
 from visionlab.tracking.kalman import cxcywh_to_xyxy, xyxy_to_cxcywh
 
+PREDICT_SECONDS = 0.180
+
 
 class TrackState(str, Enum):
     TENTATIVE = "tentative"  # seen, not yet confirmed (min_hits)
@@ -75,6 +77,8 @@ class TrackOutput:
     velocity: tuple[float, float]  # pixels / second
     age_frames: int
     observed: bool  # matched to a detection on this frame (False = coasting on prediction)
+    last_observed_at: float = float("-inf")
+    predicted_box: tuple[float, float, float, float] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -101,6 +105,7 @@ class Track:
         self.last_frame = frame
         self.start_t = t
         self.last_t = t
+        self.last_observed_at: float | None = None
         self.lost_events = 0
         self.reacquired = 0
         self.history: deque[TrackPoint] = deque(maxlen=history_len)
@@ -143,7 +148,7 @@ class Track:
     def predict(self) -> None:
         if self.state != TrackState.CONFIRMED:
             self.mean = self.mean.copy()
-            self.mean[7] = 0.0  # freeze size velocity while not tracked (ByteTrack)
+            self.mean[6:8] = 0.0  # freeze size velocity while not tracked
         self.mean, self.cov = self.motion.predict(self.mean, self.cov)
         self.time_since_update += 1
         self.observed_this_frame = False
@@ -235,13 +240,26 @@ class BaseTracker(ABC):
 
     def update(self, dets: Detections, frame_idx: int | None = None, timestamp: float | None = None,
                frame: np.ndarray | None = None) -> list[TrackOutput]:
+        self._associate(dets, frame_idx, timestamp, frame)
+        return self.outputs()
+
+    def update_frame(self, dets: Detections, frame_idx: int, timestamp: float, frame: np.ndarray, *,
+                     captured_at: float) -> list[TrackOutput]:
+        self._associate(dets, frame_idx, timestamp, frame)
+        for track in self.tracks:
+            if track.observed_this_frame and track.last_frame == frame_idx:
+                track.last_observed_at = captured_at
+        height, width = frame.shape[:2]
+        return self._outputs(True, captured_at, (width, height))
+
+    def _associate(self, dets: Detections, frame_idx: int | None, timestamp: float | None,
+                   frame: np.ndarray | None) -> None:
         frame_idx = self.frame_idx + 1 if frame_idx is None else frame_idx
         t = timestamp if timestamp is not None else frame_idx * self.frame_dt
         self._tick(frame_idx, t)
         self._t = t
         self._update(dets, frame)
         self._expire()
-        return self.outputs()
 
     def _expire(self) -> None:
         keep: list[Track] = []
@@ -274,11 +292,30 @@ class BaseTracker(ABC):
         return tr
 
     def outputs(self, include_lost: bool = False) -> list[TrackOutput]:
+        return self._outputs(include_lost)
+
+    def _outputs(self, include_lost: bool, captured_at: float | None = None,
+                 frame_size: tuple[int, int] | None = None) -> list[TrackOutput]:
         out = []
         for tr in self.tracks:
-            if tr.state == TrackState.CONFIRMED or (include_lost and tr.state == TrackState.LOST):
-                out.append(TrackOutput(tr.id, tr.box, tr.score, tr.class_id, tr.label, tr.state,
-                                       tr.velocity_px_s(self.frame_dt), tr.duration_frames, tr.observed_this_frame))
+            if tr.state != TrackState.CONFIRMED and (not include_lost or tr.state != TrackState.LOST):
+                continue
+            observed_at = tr.last_t if captured_at is None else tr.last_observed_at
+            if observed_at is None:
+                continue
+            if captured_at is not None and not tr.observed_this_frame:
+                if not 0 <= captured_at - observed_at < PREDICT_SECONDS:
+                    continue
+            box = tr.box
+            prediction = None
+            if frame_size is not None and not tr.observed_this_frame:
+                width, height = frame_size
+                left, top, right, bottom = np.clip(box, 0, [width, height, width, height])
+                if left < right and top < bottom:
+                    prediction = float(left), float(top), float(right), float(bottom)
+            out.append(TrackOutput(tr.id, box, tr.score, tr.class_id, tr.label, tr.state,
+                                   tr.velocity_px_s(self.frame_dt), tr.duration_frames, tr.observed_this_frame,
+                                   observed_at, prediction))
         return out
 
     def all_tracks(self) -> list[Track]:

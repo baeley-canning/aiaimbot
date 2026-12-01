@@ -12,6 +12,7 @@ from typing import Any
 import numpy as np
 
 from visionlab.inference.crowded_frames import CrowdedFrameRefiner, SOURCE_SIZE
+from visionlab.inference.sources import Frame
 from visionlab.models.base import DetectorAdapter, Detections
 from visionlab.prediction.base import Prediction, Predictor
 from visionlab.prediction.predictors import create_predictor
@@ -89,6 +90,13 @@ class PerceptionPipeline:
             self.refinement.warmup()
 
     def process(self, image: np.ndarray, index: int = 0, timestamp: float | None = None) -> FrameResult:
+        return self._process(image, index, timestamp, None)
+
+    def process_frame(self, frame: Frame) -> FrameResult:
+        return self._process(frame.image, frame.index, frame.timestamp, frame.captured_at)
+
+    def _process(self, image: np.ndarray, index: int, timestamp: float | None,
+                 captured_at: float | None) -> FrameResult:
         t0 = time.perf_counter()
         ts = timestamp if timestamp is not None else time.perf_counter()
         dets = self.adapter.predict(image, conf=self.conf if not self.tracker else min(self.conf, 0.1),
@@ -110,7 +118,10 @@ class PerceptionPipeline:
                              image_size=(image.shape[1], image.shape[0]), detail_pass=detailed, backend=backend)
         if self.tracker is not None:
             # trackers see low-confidence boxes too (ByteTrack's second association needs them)
-            result.tracks = self.tracker.update(dets, index, ts, image)
+            if captured_at is None:
+                result.tracks = self.tracker.update(dets, index, ts, image)
+            else:
+                result.tracks = self.tracker.update_frame(dets, index, ts, image, captured_at=captured_at)
             if self.predictor_key:
                 alive = set()
                 for t in result.tracks:

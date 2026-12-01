@@ -6,7 +6,6 @@ import ctypes
 import logging
 import os
 import sys
-import time
 from pathlib import Path
 from typing import Any
 
@@ -37,6 +36,7 @@ from PySide6.QtWidgets import (
 )
 
 from visionlab.prediction.predictors import PREDICTORS
+from visionlab.inference.sources import capture_clock
 from visionlab.integrations.game_mouse import MAX_AIM_RESPONSE, GameMouse
 from visionlab.tracking.aim import AimLock
 from visionlab.tracking.base import TrackerConfig, TrackOutput
@@ -643,7 +643,7 @@ class TrackingPage(DetectionPage):
             self.overlay.hide()
         self.aim_lock.reset()
         self._marker = None
-        self.last_motion = time.perf_counter()
+        self.last_motion = capture_clock()
         self._marker_id = None
         self.monitor_box = None
         if self.source and self.source.kind == "screen" and sys.platform == "win32":
@@ -668,21 +668,21 @@ class TrackingPage(DetectionPage):
         motion_offset = None
         selected_id = None
         focused = None
-        now = time.perf_counter()
+        point = None
         stats = data.get("stats", {})
         capture_time = stats.get("captured_at")
-        age = now - capture_time if capture_time is not None else 0
         paused = self.pause_btn.isChecked()
         hold_key = self.hold_key.currentData()
-        controller = self.game_mouse if self.monitor_box else None
+        controller = self.game_mouse if self.monitor_box is not None and capture_time is not None else None
         held = controller is not None and not paused and controller.activation_status(hold_key) is None
         result = data["result"]
         width, height = result.image_size
         if width and height:
             center = QPointF(width / 2, height / 2)
             radius = self.radius.value()
+            observed_time = capture_time if capture_time is not None else result.timestamp
             point = self.aim_lock.choose(result.tracks, (center.x(), center.y()), radius,
-                                         self.position.value() / 100, now, held)
+                                         self.position.value() / 100, observed_time, held)
             if point is not None:
                 selected_id = point.track_id
                 target = QPointF(point.x, point.y)
@@ -705,17 +705,21 @@ class TrackingPage(DetectionPage):
                     _paint_focused_track(painter, focused, width, marker=target)
                 painter.end()
                 data = {**data, "main": image}
+        now = capture_clock()
         if controller:
+            frame_age = now - capture_time
             self.mouse_status.setText("Paused" if paused else controller.update(
                 motion_offset, self.monitor_box, hold_key, self.gain.value(), now - self.last_motion,
-                age_seconds=age, pixels_per_count=self.camera_scale.value(),
+                age_seconds=frame_age, pixels_per_count=self.camera_scale.value(),
+                track_id=selected_id, observed=point.observed if point is not None else False,
+                prediction_age_seconds=now - point.observed_at if point is not None and not point.observed else 0.0,
             ))
             if self._mouse_trace_writer is not None:
                 recording_time = stats.get("recording_time")
                 if recording_time is not None:
                     delta = None if paused else controller.last_delta
                     dx, dy = delta or (None, None)
-                    frame_age_ms = f"{age * 1000:.1f}" if capture_time is not None else None
+                    frame_age_ms = f"{frame_age * 1000:.1f}"
                     try:
                         self._mouse_trace_writer.writerow((f"{recording_time:.3f}", stats["index"], stats["detections"],
                                                             stats["tracks"], selected_id, self.mouse_status.text(),

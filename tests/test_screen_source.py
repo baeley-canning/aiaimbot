@@ -4,7 +4,7 @@ import mss
 import numpy as np
 import pytest
 
-from visionlab.inference.sources import ScreenSource
+from visionlab.inference.sources import ScreenSource, capture_clock
 
 
 def test_screen_capture_prefetches_one_frame_and_discards_paused_buffer(monkeypatch):
@@ -26,7 +26,9 @@ def test_screen_capture_prefetches_one_frame_and_discards_paused_buffer(monkeypa
     with ScreenSource(region=(0, 0, 8, 6), max_fps=120) as source:
         assert source.image_size == (8, 6)
         assert source._latest is None
+        before_capture = capture_clock()
         first = source.read()
+        assert before_capture <= first.captured_at <= capture_clock()
         assert first.index == 0
         assert first.image[0, 0, 0] == 1
         with source._condition:

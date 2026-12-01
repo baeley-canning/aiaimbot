@@ -24,7 +24,7 @@ from visionlab.inference.crowded_frames import LIVE_INFERENCE_BUDGET
 from visionlab.inference.pipeline import FrameResult, PerceptionPipeline
 from visionlab.inference.recording import LiveRecorder
 from visionlab.inference.render import draw_detections, draw_hud, draw_predictions, draw_tracks
-from visionlab.inference.sources import FrameSource, ScreenSource, open_source
+from visionlab.inference.sources import FrameSource, ScreenSource, capture_clock, open_source
 from visionlab.models.manager import ModelSpec, get_model_manager
 from visionlab.tracking.metrics import tracking_stats
 from visionlab.tracking.registry import create_tracker
@@ -268,7 +268,10 @@ class MediaWorker(QObject):
                 self._step = False
                 t0 = time.perf_counter()
                 self._sync_params(self.pipeline)
-                res = self.pipeline.process(frame.image, frame.index, frame.timestamp)
+                if frame.captured_at is not None:
+                    res = self.pipeline.process_frame(frame)
+                else:
+                    res = self.pipeline.process(frame.image, frame.index, frame.timestamp)
                 self.detail_passes += int(res.detail_pass)
                 res2 = None
                 comp = None
@@ -335,7 +338,8 @@ class MediaWorker(QObject):
                                  tracking_ms=max(0, (render_started - t0) * 1000 - inference_ms),
                                  preview_ms=preview_seconds * 1000,
                                  record_submit_ms=(conversion_started - record_started) * 1000,
-                                 frame_age_ms=(ready_at - frame.captured_at) * 1000 if frame.captured_at is not None else None)
+                                 frame_age_ms=(capture_clock() - frame.captured_at) * 1000
+                                 if frame.captured_at is not None else None)
                     if isinstance(source, ScreenSource):
                         stats["capture_backend"] = source.capture_backend
                 self.history.append(stats)

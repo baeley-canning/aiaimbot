@@ -20,7 +20,7 @@ def test_aim_lock_retains_an_observed_target_just_beyond_its_acquisition_radius(
     assert lock.choose([_target(1, 115)], center, 100, .5, 0, True) is None
     assert lock.choose([_target(1, 95)], center, 100, .5, .03, True).track_id == 1
     assert lock.choose([_target(2, 20), _target(1, 115)], center, 100, .5, .07, True).track_id == 1
-    assert lock.choose([_target(2, 20), _target(1, 121)], center, 100, .5, .10, True) is None
+    assert lock.choose([_target(2, 20), _target(1, 121)], center, 100, .5, .10, True).track_id == 2
 
 
 def test_aim_lock_waits_for_observation_and_expires_the_old_selection():
@@ -28,7 +28,7 @@ def test_aim_lock_waits_for_observation_and_expires_the_old_selection():
     center = (0, 0)
     opponent = _target(2, 5)
     assert lock.choose([_target(1, 65)], center, 100, .5, 0, True).track_id == 1
-    assert lock.choose([opponent, _target(1, 62, observed=False)], center, 100, .5, .21, True) is None
+    assert lock.choose([], center, 100, .5, .21, True) is None
     assert lock.choose([opponent, _target(1, 60)], center, 100, .5, .23, True).track_id == 1
     assert lock.choose([opponent, _target(1, 60)], center, 100, .5, .48, True).track_id == 2
     assert lock.choose([_target(2, 115)], center, 100, .5, .51, False) is None
@@ -117,7 +117,7 @@ def test_controller_closes_camera_error_and_keeps_one_target_through_crossing():
     original_id = result.frames[0].selected
     assert original_id is not None
     assert all(frame.selected == original_id for frame in result.frames[:37])
-    assert all(frame.selected is None for frame in result.frames[37:40])
+    assert all(frame.selected == original_id for frame in result.frames[37:40])
     assert all(frame.selected == original_id for frame in result.frames[40:65])
 
 

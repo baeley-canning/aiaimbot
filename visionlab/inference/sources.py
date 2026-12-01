@@ -5,6 +5,7 @@ offline test environments). VisionLab only *reads pixels*; it never injects into
 """
 from __future__ import annotations
 
+import ctypes
 import logging
 import re
 import sys
@@ -23,6 +24,28 @@ from visionlab.core.project import IMPORTABLE_IMAGE_EXTS, read_image
 
 log = logging.getLogger(__name__)
 _desktop_duplication_lock = Lock()
+
+
+def _capture_clock():
+    if sys.platform != "win32":
+        return time.monotonic
+    kernel = ctypes.WinDLL("kernel32")
+    counter = kernel.QueryPerformanceCounter
+    frequency = kernel.QueryPerformanceFrequency
+    counter.argtypes = frequency.argtypes = (ctypes.POINTER(ctypes.c_int64),)
+    ticks_per_second = ctypes.c_int64()
+    if not frequency(ctypes.byref(ticks_per_second)) or ticks_per_second.value <= 0:
+        return time.monotonic
+
+    def now() -> float:
+        ticks = ctypes.c_int64()
+        counter(ctypes.byref(ticks))
+        return ticks.value / ticks_per_second.value
+
+    return now
+
+
+capture_clock = _capture_clock()
 
 
 @dataclass
@@ -206,7 +229,7 @@ class ScreenSource(FrameSource):
         self._max_fps = max_fps
         self._interval = 1.0 / max_fps
         self._i = 0
-        self._t0 = time.perf_counter()
+        self._t0 = capture_clock()
         self.name = f"screen {monitor}" if not region else f"region {region}"
         self._condition = Condition()
         self._latest: tuple[np.ndarray, float, str] | None = None
@@ -250,13 +273,13 @@ class ScreenSource(FrameSource):
                     self._image_size = width, height
                     self._condition.notify_all()
                 next_capture = 0.0
-                last_dxgi_frame = time.perf_counter()
+                last_dxgi_frame = capture_clock()
                 while True:
                     with self._condition:
                         self._condition.wait_for(lambda: self._closed or (not self._paused and self._latest is None))
                         if self._closed:
                             return
-                        now = time.perf_counter()
+                        now = capture_clock()
                         if now < next_capture:
                             self._condition.wait(next_capture - now)
                             continue
@@ -270,7 +293,7 @@ class ScreenSource(FrameSource):
                             if image is not None:
                                 if image.shape != (height, width, 3):
                                     raise ValueError("Desktop Duplication output dimensions changed")
-                                last_dxgi_frame = time.perf_counter()
+                                last_dxgi_frame = capture_clock()
                         except Exception:
                             log.info("Desktop Duplication interrupted. Using MSS screen capture.", exc_info=True)
                             capture_resources.close()
@@ -279,7 +302,7 @@ class ScreenSource(FrameSource):
                             continue
                     if image is None:
                         shot = screen.grab(box)
-                        timestamp = time.perf_counter() - self._t0
+                        timestamp = capture_clock() - self._t0
                         image = cv2.cvtColor(np.asarray(shot), cv2.COLOR_BGRA2BGR)
                         backend = "MSS"
                     else:
@@ -318,7 +341,7 @@ class ScreenSource(FrameSource):
                 image, timestamp, backend = self._latest
                 self._latest = None
                 self._condition.notify_all()
-                if time.perf_counter() - self._t0 - timestamp <= max(0.10, 2 * self._interval):
+                if capture_clock() - self._t0 - timestamp <= max(0.10, 2 * self._interval):
                     self.capture_backend = backend
                     frame = Frame(image, self._i, timestamp, self.name, captured_at=self._t0 + timestamp)
                     self._i += 1

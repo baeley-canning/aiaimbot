@@ -185,6 +185,7 @@ def test_tracking_mouse_offset_and_recording_status(window, monkeypatch, tmp_pat
     from visionlab.models.base import Detections
     from visionlab.tracking.base import TrackOutput, TrackState
     from visionlab.ui.pages.detection import DetectionPage
+    from visionlab.ui.pages import tracking
 
     win, _, _ = window
     page = win.page("tracking")
@@ -199,9 +200,11 @@ def test_tracking_mouse_offset_and_recording_status(window, monkeypatch, tmp_pat
     page.last_motion = 0
     page._open_mouse_trace(str(tmp_path / "example.mp4"))
     monkeypatch.setattr(DetectionPage, "_on_frame", lambda self, data: None)
+    monkeypatch.setattr(tracking, "capture_clock", lambda: 1.05)
     track = TrackOutput(1, np.array([280, 130, 320, 170]), 0.9, 0, "enemy", TrackState.CONFIRMED, (0, 0), 2, True)
     result = FrameResult(0, 0, Detections.empty(), tracks=[track], image_size=(400, 300))
-    stats = {"recording_time": 1.2, "index": 15, "detections": 1, "tracks": 1}
+    stats = {"recording_time": 1.2, "index": 15, "detections": 1, "tracks": 1,
+             "captured_at": 1.0}
     page._on_frame({"main": QImage(400, 300, QImage.Format.Format_RGB32), "result": result, "stats": stats})
     assert page._marker.x() == pytest.approx(205)
     assert page.game_mouse.update.call_args.args[0] == (100, 0)
@@ -210,7 +213,7 @@ def test_tracking_mouse_offset_and_recording_status(window, monkeypatch, tmp_pat
         assert list(csv.DictReader(trace)) == [{
             "video_time_s": "1.200", "capture_frame": "15", "detections": "1", "tracks": "1",
             "selected_id": "1", "mouse_status": "Move requested",
-            "dx": "24", "dy": "0", "frame_age_ms": "",
+            "dx": "24", "dy": "0", "frame_age_ms": "50.0",
         }]
 
 

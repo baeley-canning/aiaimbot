@@ -93,6 +93,7 @@ def run_aim_test(
     tracker = create_tracker("bytetrack")
     selector = AimLock()
     monitor = dict(left=0, top=0, width=WIDTH, height=HEIGHT)
+    image = np.empty((HEIGHT, WIDTH, 3), dtype=np.uint8)
     frames = []
     previous_ids = {}
     tracked = visible = switches = blocked_requests = 0
@@ -112,7 +113,7 @@ def run_aim_test(
         positions = centers[present]
         boxes = np.column_stack((positions - half_box, positions + half_box))
         detections = Detections.from_arrays(boxes, [0.98] * len(boxes), [0] * len(boxes), ["enemy"])
-        tracks = tracker.update(detections, index, t)
+        tracks = tracker.update_frame(detections, index, t, image, captured_at=t)
         observed = [track for track in tracks if track.observed]
         overlap = iou_matrix(boxes, [track.box for track in observed])
         matches, _, _ = linear_assignment(1 - overlap, 0.55)
@@ -129,9 +130,11 @@ def run_aim_test(
         offset = (point.x - CENTER[0], point.y - CENTER[1]) if point else None
         requests = camera.requests
         stale = distance_m is not None and 29 <= index < 32
-        status = mouse.update(offset, monitor, 2, gain, 1 / FPS, age_seconds=.15 if stale else 0.0,
-                              pixels_per_count=count_scale)
-        if status == "Move accepted by Windows":
+        age = t - point.observed_at if point else 0.0
+        status = mouse.update(offset, monitor, 2, gain, 1 / FPS, age_seconds=.15 if stale else 0.,
+                              pixels_per_count=count_scale, track_id=point.track_id if point else None,
+                              observed=point.observed if point else False, prediction_age_seconds=age)
+        if status == "Move queued by Windows":
             status = "Simulated camera moved"
         if not held or point is None or stale:
             blocked_requests += camera.requests - requests

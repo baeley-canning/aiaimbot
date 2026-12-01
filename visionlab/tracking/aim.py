@@ -2,8 +2,9 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import isfinite
 
-from visionlab.tracking.base import TrackOutput
+from visionlab.tracking.base import PREDICT_SECONDS, TrackOutput
 
 
 @dataclass(frozen=True)
@@ -11,6 +12,8 @@ class AimPoint:
     track_id: int
     x: float
     y: float
+    observed: bool
+    observed_at: float
 
 
 class AimLock:
@@ -29,24 +32,38 @@ class AimLock:
     ) -> AimPoint | None:
         if not held or (self._track_id is not None and timestamp - self._last_seen >= self.reacquire_seconds):
             self.reset()
-        nearest = None
+        nearest: AimPoint | None = None
         best_distance = radius ** 2
         retain_distance = (radius * self.retention_radius_scale) ** 2
         cx, cy = center
+        retained_present = False
         for track in tracks:
-            if not track.observed or track.label.casefold() in {"mate", "friendly"}:
+            retained = track.track_id == self._track_id
+            retained_present |= retained
+            if track.label.casefold() in {"mate", "friendly"}:
                 continue
-            left, top, right, bottom = track.box
+            observed_at = track.last_observed_at
+            if track.observed:
+                box = track.box
+                if not isfinite(observed_at):
+                    observed_at = timestamp
+            else:
+                if not retained:
+                    continue
+                box = track.predicted_box
+                if box is None or not 0 <= timestamp - observed_at < PREDICT_SECONDS:
+                    continue
+            left, top, right, bottom = box
             x, y = float((left + right) / 2), float(top + (bottom - top) * position)
             distance = (x - cx) ** 2 + (y - cy) ** 2
-            point = AimPoint(track.track_id, x, y)
-            if track.track_id == self._track_id and distance <= retain_distance:
-                self._last_seen = timestamp
+            point = AimPoint(track.track_id, x, y, track.observed, observed_at)
+            if retained and distance <= retain_distance:
+                self._last_seen = observed_at
                 return point
-            if distance <= best_distance:
+            if track.observed and distance <= best_distance:
                 nearest, best_distance = point, distance
-        if self._track_id is not None:
+        if nearest is None and self._track_id is not None and not retained_present:
             return None
         self._track_id = nearest.track_id if nearest and held else None
-        self._last_seen = timestamp
+        self._last_seen = nearest.observed_at if self._track_id is not None else 0.0
         return nearest
